@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual env
+.venv/
+venv/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Outputs
+pc_brain/tts_out/
+*.wav
+
+# Logs
+*.log
+
+# Large models (optional)
+pc_brain/models/*.onnx
+pc_brain/models/*.bin
+pc_brain/models/*.pt
+pc_brain/models/*.pth
+
+# Secrets
+.env
+.env.*

@@ -1,0 +1,51 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>DeskBot Debug</title>
+  <style>
+    body { font-family: system-ui, Arial, sans-serif; margin: 16px; }
+    .grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 16px; }
+    .card { border: 1px solid #ddd; border-radius: 10px; padding: 12px; }
+    img { width: 100%; border-radius: 10px; border: 1px solid #ddd; }
+    pre { white-space: pre-wrap; word-break: break-word; background: #f7f7f7; padding: 10px; border-radius: 8px; }
+    .k { color: #666; font-size: 12px; margin-top: 6px; }
+    .row { display: grid; grid-template-columns: 120px 1fr; gap: 8px; margin: 6px 0; }
+    .val { font-weight: 600; }
+  </style>
+</head>
+<body>
+  <h2>DeskBot Debug</h2>
+  <div class="grid">
+    <div class="card">
+      <div class="k">Camera stream (what the model sees)</div>
+      <img id="cam" src="/debug/mjpeg" alt="camera" />
+      <div class="k">Tip: if this is blank, EmotionWatcher isn’t running or the debug_hook isn’t wired.</div>
+    </div>
+
+    <div class="card">
+      <h3>Live Status</h3>
+
+      <div class="row"><div class="k">Face bbox</div><div class="val" id="bbox">—</div></div>
+      <div class="row"><div class="k">Emotion (top1)</div><div class="val" id="emo1">—</div></div>
+      <div class="row"><div class="k">Top-2</div><div class="val" id="top2">—</div></div>
+
+      <hr/>
+
+      <div class="row"><div class="k">Last event</div><div class="val" id="event">—</div></div>
+      <div class="row"><div class="k">Cosmos mode</div><div class="val" id="mode">—</div></div>
+      <div class="row"><div class="k">Subtitle</div><div class="val" id="subtitle">—</div></div>
+      <button onclick="fetch('/voice/ptt', {method:'POST'})">🎙️ Push-to-Talk</button>
+
+      <div class="k">Cosmos text</div>
+      <pre id="text">—</pre>
+
+      <div class="k">Raw</div>
+      <pre id="raw">—</pre>
+    </div>
+  </div>
+
+  <script src="/ui/debug.js"></script>
+</body>
+</html>

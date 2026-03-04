@@ -1,0 +1,60 @@
+html, body {
+  height: 100%;
+  margin: 0;
+  background: #000;
+  color: #9ad5ff;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}
+
+#wrap {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+#faceWrap {
+  flex: 1;
+  width: 100%;
+  display: grid;
+  place-items: center;
+}
+
+#face {
+  /* For 1024x600 this is a good starting point */
+  max-height: 72vh;
+  max-width: 92vw;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+#subtitle {
+  font-size: 22px;
+  text-align: center;
+  min-height: 32px;
+  padding: 0 12px;
+  opacity: 0.95;
+}
+
+#statusRow {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 14px;
+  opacity: 0.8;
+  margin-bottom: 8px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  display: inline-block;
+}
+
+.dot.off { background: #444; }
+.dot.on  { background: #9ad5ff; }
